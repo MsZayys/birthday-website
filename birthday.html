@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday 💜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="birthday-page">
+
+<!-- 🎁 Gift Screen -->
+<div id="giftBox" onclick="openGift()">
+
+    <div class="start-card">
+
+   <img src="cat.png" class="top-img">
+
+    <h1>Hello there 💜</h1>
+
+    <p>Do you want to see your gift?</p>
+
+        <div class="btn-row">
+            <button class="yes" type="button">YES PLEASE</button>
+            <button class="no" type="button">NO THANKS</button>
+        </div>
+
+        <p class="small-text">Tap anywhere to continue ✨</p>
+
+    </div>
+
+</div>
+
+<!-- 🎂 Birthday Card -->
+<div class="card" id="card">
+
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday 💜</h1>
+
+    <p>Areej Wishing you a day full of happiness, love & magic ✨</p>
+
+    <button type="button" onclick="playMusic()">🎵 Play Surprise</button>
+
+</div>
+
+<!-- 🎵 Music -->
+<audio id="song" src="song.mp3"></audio>
+<!-- 💖 Surprise Card -->
+<div id="surpriseCard" class="surprise-card">
+
+    <div class="surprise-content">
+
+        <h2>💜 For My Lovely sister Areej 💜</h2>
+
+        <p>
+            Happy Birthday Areej! 🎂✨<br><br>
+
+            May Allah bless you with endless happiness,
+            success and lots of beautiful memories.
+
+            💕 Love You Always 💕
+        </p>
+
+        <button onclick="closeCard()">Close ❤️</button>
+
+    </div>
+
+</div>
+
+<!-- 💜 JavaScript -->
+<script>
+
+function playMusic() {
+
+    document.getElementById("song").play();
+
+    document.getElementById("surpriseCard").style.display = "flex";
+
+}
+function openGift() {
+
+    const gift = document.getElementById("giftBox");
+    const card = document.getElementById("card");
+
+    gift.style.opacity = "0";
+    gift.style.transform = "scale(0.95)";
+    gift.style.transition = "0.5s";
+
+    setTimeout(() => {
+
+        gift.style.display = "none";
+
+        card.style.display = "block";
+
+        card.style.opacity = "0";
+        card.style.transform = "scale(0.9)";
+        card.style.transition = "0.5s";
+
+        setTimeout(() => {
+            card.style.opacity = "1";
+            card.style.transform = "scale(1)";
+        }, 50);
+
+    }, 500);
+
+}
+
+function closeCard() {
+    document.getElementById("surpriseCard").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
